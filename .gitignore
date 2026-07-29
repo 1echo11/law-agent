@@ -1,0 +1,58 @@
+# Node.js
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+jspm_packages/
+
+# Build output
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python
+.venv/
+venv/
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+
+# AI 项目缓存
+ai_chroma/
+chroma_db/
+.bm25_cache/
+
+# Local environment files
+.env
+.env.*
+
+# Local runtime data
+upload/
+*.db
+*.db-journal
+
+# 测试缓存
+.pytest_cache/
+.cache/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
