@@ -1,305 +1,431 @@
-# AI-CHAT-RAG
+# Law Agent
 
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Frontend: React](https://img.shields.io/badge/Frontend-React%2018-61dafb.svg)
-![Backend: Express](https://img.shields.io/badge/Backend-Express%205-000000.svg)
-![AI Server: FastAPI](https://img.shields.io/badge/AI%20Server-FastAPI-009688.svg)
+基于本地知识库的智能问答系统 | Local RAG Application for Document Q&A
 
-AI-CHAT-RAG 是一个本地可运行的 RAG 应用示例，包含前端界面、Node 业务服务和 Python AI 服务三部分。项目支持知识库文件上传、向量化入库、文件分块查看、聊天会话管理，以及基于知识库的流式问答。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-green?style=flat-square&logo=node.js)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-FastAPI-009688?style=flat-square&logo=python)](https://fastapi.tiangolo.com/)
 
-## 快速开始
+> 🚀 一个开箱即用的本地 RAG 应用，支持知识库文件上传、向量化入库、文件分块查看、聊天会话管理，以及基于知识库的流式问答。
 
-1. 安装 `client`、`backend-server`、`AI-server` 三部分依赖
-2. 复制各自的 `.env.example` 为 `.env` 并填写必填配置
-3. 启动 `backend-server`
-4. 启动 `AI-server`
-5. 启动 `client`
+[English](#english) | [中文](#中文)
 
-默认访问地址：
+---
 
-- 前端：`http://127.0.0.1:5173`
-- backend-server：`http://127.0.0.1:3001`
-- AI-server：`http://127.0.0.1:8000`
+## ✨ 功能特性
 
-## 项目简介
+### 📚 知识库管理
+- 文件上传：支持普通上传和分片上传
+- 入库管理：文件入库、出库、删除与状态跟踪
+- 分块查看：查看文件向量分段详情
 
-这个项目面向本地知识库问答场景，目标是把“文件上传 -> 入库向量化 -> 检索增强问答 -> 会话管理”这一整条链路串起来，方便你直接在本地开发、联调和扩展。
-
-当前已经具备以下核心能力：
-
-- 知识库文件上传，支持普通上传和分片上传
-- 文件入库、出库、删除与状态跟踪
-- 文件向量分块详情查看
+### 💬 智能问答
 - 基于知识库的流式 AI 对话
 - 聊天会话创建、切换与删除
-- 前后端与 AI 服务分层清晰，便于二次开发
+- 实时流式响应
 
-## 系统演示
+### 🏗️ 系统架构
+- 前后端与 AI 服务分层清晰
+- 便于二次开发和功能扩展
 
-### 入库界面
+---
 
-展示知识库文件上传、状态更新和表格管理流程。
+## 🛠️ 技术栈
 
-![入库界面演示](gif/%E5%85%A5%E5%BA%93%E7%95%8C%E9%9D%A2.gif)
+| 模块 | 技术 | 说明 |
+|------|------|------|
+| 前端 | React 18 + Vite | 用户界面 |
+| 后端 | Node.js + Express + Prisma | 业务服务 |
+| AI 服务 | FastAPI + LangChain | AI 能力 |
+| 向量库 | Chroma | 向量存储 |
+| 数据库 | SQLite | 关系型数据 |
 
-### 手动入库
+---
 
-展示用户点击 dispatch 后，文件进入处理队列并开始执行向量化入库。
+## 🚀 快速开始
 
-![手动入库演示](gif/%E6%89%8B%E5%8A%A8%E5%85%A5%E5%BA%93.gif)
+### 前置要求
 
-### 出库
+- Node.js >= 18
+- Python >= 3.10
+- npm 或 yarn
 
-展示已入库文件执行向量删除后的状态变化与交互反馈。
-
-![出库演示](gif/%E5%87%BA%E5%BA%93.gif)
-
-### 查看文件向量分段
-
-展示文件完成入库后，查看 chunk 分段详情的页面效果。
-
-![查看文件向量分段演示](gif/%E6%9F%A5%E7%9C%8B%E6%96%87%E4%BB%B6%E5%90%91%E9%87%8F%E5%88%86%E6%AE%B5.gif)
-
-### 聊天
-
-展示基于知识库检索结果进行流式问答的实际界面效果。
-
-![聊天演示](gif/%E8%81%8A%E5%A4%A9.gif)
-
-### 删除聊天记录
-
-展示聊天会话历史的选择、删除与界面反馈。
-
-![删除聊天记录演示](gif/%E5%88%A0%E9%99%A4%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95.gif)
-
-## 项目结构
-
-```text
-AI-chat-rag/
-├─ client/          # React + Vite 前端
-├─ backend-server/  # Node.js + Prisma 业务服务
-└─ AI-server/       # FastAPI + LangChain AI 服务
-```
-
-## 系统架构
-
-### client
-
-- 提供聊天与知识库管理 UI
-- 调用 backend-server 的 REST/SSE 接口
-
-### backend-server
-
-- 管理用户、文件、任务、聊天会话、消息、chunk 元数据
-- 负责文件上传、分片上传、入库派发、聊天代理
-- 与 AI-server 协作执行真正的向量化与聊天生成
-
-### AI-server
-
-- 负责文档解析、切块、Embedding、Chroma 写入
-- 负责基于知识库召回结果的聊天流式生成
-
-## 核心业务流程
-
-### 知识库流程
-
-1. 用户在前端上传文件
-2. backend-server 完成文件元数据落库和上传处理
-3. backend-server 派发入库任务到 AI-server
-4. AI-server 解析文件、切块、向量化并写入 Chroma
-5. AI-server 回调 backend-server 更新任务状态与 chunk 元数据
-6. 前端通过事件流和轮询刷新知识库状态
-
-### 聊天流程
-
-1. 用户在 Chat 页面发起问题
-2. backend-server 创建用户消息并向 AI-server 发起流式聊天请求
-3. AI-server 检索知识库相关片段并构造 Prompt
-4. 聊天模型以 SSE 方式逐段返回回答内容
-5. backend-server 持久化 assistant 消息并转发事件给前端
-6. 前端按增量事件实时更新聊天窗口
-
-## 推荐启动顺序
-
-1. 启动 `backend-server`
-2. 启动 `AI-server`
-3. 启动 `client`
-
-## 运行前准备
-
-### 1. 进入项目根目录
+### 安装依赖
 
 ```bash
-cd AI-chat-rag
-```
-
-### 2. 安装 client 依赖
-
-```bash
+# 安装 client 依赖
 cd client
 npm install
 cd ..
-```
 
-### 3. 安装 backend-server 依赖
-
-```bash
+# 安装 backend-server 依赖
 cd backend-server
 npm install
 npm run prisma:generate
 npm run prisma:migrate
 cd ..
-```
 
-### 4. 安装 AI-server 依赖
-
-```powershell
+# 安装 AI-server 依赖
 cd AI-server
 python -m venv .venv
+# Windows
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+# Linux/Mac
+# source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
 cd ..
 ```
 
-## 环境变量
-
-建议分别复制下面 3 个示例文件后再填写：
-
-- `backend-server/.env.example` -> `backend-server/.env`
-- `AI-server/.env.example` -> `AI-server/.env`
-- `client/.env.example` -> `client/.env`
-
-### backend-server
-
-参考 [backend-server/README.md](backend-server/README.md)。
-
-必填：
-
-```env
-DATABASE_URL="file:./dev.db"
-```
-
-可选且有默认值：`PORT`、`UPLOAD_MAX_FILE_SIZE_MB`、`AI_SERVICE_TIMEOUT_MS`、`MOCK_INGEST_RUNNING_DELAY_MS`、`MOCK_INGEST_DONE_DELAY_MS`、`MOCK_INGEST_FAIL`
-
-按部署情况可选：`AI_SERVICE_BASE_URL`、`AI_SERVICE_SHARED_SECRET`、`AI_INGESTION_ENDPOINT`、`AI_VECTOR_DELETE_ENDPOINT`
-
-### AI-server
-
-参考 [AI-server/README.md](AI-server/README.md)。不是所有配置都必须填写，取决于你启用了哪些功能。
-
-知识库入库功能必填：
-
-```env
-ZHIPUAI_API_KEY=
-```
-
-聊天功能必填：
-
-```env
-OPENAI_API_KEY=
-OPENAI_CHAT_MODEL=
-```
-
-可选且有默认值：
-
-```env
-NODE_BASE_URL=http://127.0.0.1:3001/v1
-CHROMA_PERSIST_DIRECTORY=
-CHROMA_COLLECTION_NAME=knowledge_chunks
-INGEST_CHUNK_SIZE=800
-INGEST_CHUNK_OVERLAP=120
-EMBEDDING_BATCH_SIZE=64
-NODE_CALLBACK_TIMEOUT_SECONDS=10
-CHAT_RETRIEVAL_TOP_K=5
-CHAT_CONTEXT_MESSAGE_LIMIT=12
-HOST=127.0.0.1
-PORT=8000
-```
-
-按部署情况可选：
-
-```env
-AI_SERVICE_SHARED_SECRET=
-OPENAI_BASE_URL=
-```
-
-如果你只验证知识库入库，不跑聊天，可以先不填 `OPENAI_API_KEY` 和 `OPENAI_CHAT_MODEL`。
-
-如果你只验证聊天，不跑新的向量入库，可以先不填 `ZHIPUAI_API_KEY`。
-
-### client
-
-参考 [client/README.md](client/README.md)。前端配置全部可选，未填写时使用默认值。
-
-```env
-VITE_API_BASE_URL=http://localhost:3001/v1
-VITE_UPLOAD_CHUNK_SIZE_BYTES=4194304
-VITE_UPLOAD_CHUNK_CONCURRENCY=4
-VITE_UPLOAD_CHUNK_RETRY_LIMIT=3
-VITE_UPLOAD_SMALL_FILE_THRESHOLD_BYTES=20971520
-```
-
-## 启动步骤
-
-### 启动 backend-server
+### 配置环境变量
 
 ```bash
-cd backend-server
-npm run dev
+# backend-server
+cp backend-server/.env.example backend-server/.env
+
+# AI-server
+cp AI-server/.env.example AI-server/.env
+
+# client
+cp client/.env.example client/.env
 ```
 
-默认地址：`http://127.0.0.1:3001`
+编辑各 `.env` 文件，填写必要的配置。
 
-### 启动 AI-server
+### 启动服务
 
-```powershell
+**推荐启动顺序：**
+
+```bash
+# 1. 启动 backend-server (端口 3001)
+cd backend-server
+npm run dev
+
+# 2. 启动 AI-server (端口 8000)
 cd AI-server
 .\.venv\Scripts\Activate.ps1
 python main.py
-```
 
-默认地址：`http://127.0.0.1:8000`
-
-### 启动 client
-
-```bash
+# 3. 启动 client (端口 5173)
 cd client
 npm run dev
 ```
 
-默认地址通常为：`http://127.0.0.1:5173`
+### 访问地址
 
-## 常用访问入口
+- 前端界面：http://127.0.0.1:5173
+- Backend API：http://127.0.0.1:3001
+- AI 服务：http://127.0.0.1:8000
 
-- 前端首页：`http://127.0.0.1:5173`
-- backend 健康检查：`http://127.0.0.1:3001/health`
-- AI-server 健康检查：`http://127.0.0.1:8000/health`
+---
 
-## 开发建议
+## 📁 项目结构
 
-- 先确保 backend-server 与 AI-server 都能通过健康检查
-- 知识库上传链路异常时，优先检查两侧共享密钥与回调地址
-- 聊天无回答时，优先检查 AI-server 的模型配置与知识库是否已完成向量化
+```
+law-agent/                          # 项目根目录
+│
+├── .github/                        # GitHub 配置
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.md          # Bug 反馈模板
+│       └── feature_request.md     # 功能请求模板
+│   └── pull_request_template.md   # PR 模板
+│
+├── client/                         # React 前端应用
+│   ├── src/
+│   │   ├── api/                   # API 请求模块
+│   │   │   ├── auth.api.ts       # 认证相关 API
+│   │   │   ├── chat.api.ts       # 聊天相关 API
+│   │   │   ├── favorite.api.ts    # 收藏相关 API
+│   │   │   ├── httpClient.ts      # HTTP 客户端封装
+│   │   │   ├── index.ts           # API 导出
+│   │   │   └── upload.api.ts      # 上传相关 API
+│   │   │
+│   │   ├── components/            # UI 组件库
+│   │   │   ├── chat/              # 聊天相关组件
+│   │   │   ├── common/            # 通用组件
+│   │   │   ├── knowledge-base/    # 知识库组件
+│   │   │   └── layout/            # 布局组件
+│   │   │
+│   │   ├── hooks/                 # 自定义 Hooks
+│   │   │   ├── useAuth.tsx        # 认证 Hook
+│   │   │   ├── useChatSubmit.ts   # 聊天提交 Hook
+│   │   │   └── useKnowledgeBasePage.ts  # 知识库页面 Hook
+│   │   │
+│   │   ├── routes/                # 页面路由
+│   │   │   ├── ChatPage.tsx               # 聊天页面
+│   │   │   ├── ContractsPage.tsx           # 合同页面
+│   │   │   ├── KnowledgeBasePage.tsx       # 知识库页面
+│   │   │   ├── KnowledgeFileDetailPage.tsx # 文件详情页
+│   │   │   └── UserProfilePage.tsx         # 用户资料页
+│   │   │
+│   │   ├── services/              # 业务服务层
+│   │   ├── store/                 # 状态管理
+│   │   ├── data/                  # 静态数据
+│   │   │   └── mockData.ts        # Mock 数据
+│   │   │
+│   │   ├── workservice/           # Worker 服务
+│   │   │   ├── chatWorkservice.ts      # 聊天 Worker
+│   │   │   ├── uploadConfig.ts          # 上传配置
+│   │   │   └── uploadWorkservice.ts     # 上传 Worker
+│   │   │
+│   │   ├── App.tsx               # 根组件
+│   │   ├── main.tsx              # 入口文件
+│   │   └── index.css             # 全局样式
+│   │
+│   ├── .env.example              # 环境变量示例
+│   ├── index.html                # HTML 入口
+│   ├── package.json
+│   ├── vite.config.ts            # Vite 配置
+│   ├── tailwind.config.cjs       # Tailwind 配置
+│   └── tsconfig.json
+│
+├── backend-server/                # Node.js 后端服务
+│   ├── src/
+│   │   ├── common/               # 公共模块
+│   │   │   ├── errors.ts         # 错误处理
+│   │   │   └── validation.ts     # 数据验证
+│   │   │
+│   │   ├── controllers/           # 控制器层
+│   │   │
+│   │   ├── lib/                  # 第三方库封装
+│   │   │   └── prisma.ts         # Prisma 客户端
+│   │   │
+│   │   ├── middleware/           # 中间件
+│   │   │   └── upload.ts         # 上传中间件
+│   │   │
+│   │   ├── repositories/         # 数据访问层
+│   │   │   ├── chat.repository.ts      # 聊天仓储
+│   │   │   ├── favorite.repository.ts  # 收藏仓储
+│   │   │   ├── file.repository.ts      # 文件仓储
+│   │   │   ├── task.repository.ts      # 任务仓储
+│   │   │   └── user.repository.ts      # 用户仓储
+│   │   │
+│   │   ├── routes/               # 路由定义
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── services/             # 业务逻辑层
+│   │   │   ├── ai.service.ts          # AI 服务
+│   │   │   ├── chat.service.ts        # 聊天服务
+│   │   │   ├── favorite.service.ts    # 收藏服务
+│   │   │   ├── file.service.ts        # 文件服务
+│   │   │   └── ingestionEvents.ts     # 入库事件
+│   │   │
+│   │   ├── app.ts                # Express 应用
+│   │   └── server.ts             # 服务器入口
+│   │
+│   ├── prisma/                   # 数据库相关
+│   │   ├── migrations/           # 数据库迁移
+│   │   ├── schema.prisma         # 数据模型
+│   │   └── dev.db                # SQLite 数据库
+│   │
+│   ├── docs/                     # 文档
+│   │   ├── api-spec.md           # API 规范
+│   │   └── node-service-functional-guide.md  # 功能指南
+│   │
+│   ├── upload/                   # 上传文件目录
+│   │   ├── tmp/                  # 临时文件
+│   │   └── [file-id]/            # 按文件 ID 存储
+│   │
+│   ├── .env.example              # 环境变量示例
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── AI-server/                    # Python AI 服务
+│   ├── app/
+│   │   ├── agent/                # Agent 模块
+│   │   │   ├── plan_agent.py     # 计划代理
+│   │   │   ├── schemas.py        # 数据模型
+│   │   │   ├── service.py        # Agent 服务
+│   │   │   ├── tools.py          # 工具函数
+│   │   │   └── __init__.py
+│   │   │
+│   │   ├── chat/                 # 聊天模块
+│   │   │   ├── hybrid_search.py  # 混合搜索
+│   │   │   ├── llm.py            # LLM 调用
+│   │   │   ├── prompts.py       # Prompt 模板
+│   │   │   ├── query_rewriter.py # 查询改写
+│   │   │   ├── retrieval_cache.py      # 检索缓存
+│   │   │   ├── retriever.py      # 检索器
+│   │   │   ├── schemas.py        # 数据模型
+│   │   │   ├── self_rag.py       # Self-RAG
+│   │   │   ├── service.py        # 聊天服务
+│   │   │   └── __init__.py
+│   │   │
+│   │   ├── knowledge_base/      # 知识库模块
+│   │   │   ├── document_loader.py    # 文档加载
+│   │   │   ├── embedding_model.py    # Embedding 模型
+│   │   │   ├── ingestion_callback_client.py  # 回调客户端
+│   │   │   ├── ingestion_service.py # 入库服务
+│   │   │   ├── legal_text_splitter.py  # 法律文本分割
+│   │   │   ├── schemas.py        # 数据模型
+│   │   │   ├── vector_store.py   # 向量存储
+│   │   │   └── __init__.py
+│   │   │
+│   │   ├── utils/                # 工具函数
+│   │   ├── config.py             # 配置管理
+│   │   └── __init__.py
+│   │
+│   ├── ai_chroma/               # Chroma 向量数据库
+│   │   └── [collection-id]/      # 集合数据
+│   │
+│   ├── .bm25_cache/             # BM25 缓存
+│   │   └── bm25_index.pkl
+│   │
+│   ├── .env.example             # 环境变量示例
+│   ├── main.py                  # 服务入口
+│   ├── requirements.txt         # Python 依赖
+│   └── README.md
+│
+├── .gitignore                   # Git 忽略文件
+├── LICENSE                      # MIT 许可证
+├── main.py                      # 根目录入口 (预留)
+├── package.json                 # 根目录 npm 配置
+├── pyproject.toml               # Python 项目配置
+└── README.md                    # 项目说明文档
+```
 
-## License
+### 目录职责说明
+
+| 目录 | 职责 | 技术栈 |
+|------|------|--------|
+| `client/` | 用户界面、数据可视化 | React + TailwindCSS |
+| `backend-server/` | 业务逻辑、API、数据库操作 | Express + Prisma |
+| `AI-server/` | AI 能力：文档解析、Embedding、聊天生成 | FastAPI + LangChain |
+| `ai_chroma/` | 向量数据持久化存储 | ChromaDB |
+
+---
+
+## 🔧 系统架构
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        Client (React)                       │
+│                   http://127.0.0.1:5173                     │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Backend Server (Node.js)                  │
+│                   http://127.0.0.1:3001                      │
+│  ┌─────────────┐  ┌──────────────┐  ┌───────────────────┐   │
+│  │ 文件管理     │  │ 会话管理      │  │ 任务调度           │   │
+│  └─────────────┘  └──────────────┘  └──────────────────────┘│
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    AI Server (Python)                       │
+│                   http://127.0.0.1:8000                      │
+│  ┌─────────────┐  ┌──────────────┐  ┌───────────────────┐   │
+│  │ 文档解析     │  │ Embedding    │  │ 聊天生成           │   │
+│  └─────────────┘  └──────────────┘  └───────────────────┘   │
+│                              │                              │
+│                              ▼                              │
+│                      ┌─────────────┐                        │
+│                      │   Chroma     │                        │
+│                      └─────────────┘                        │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📖 核心流程
+
+### 知识库入库流程
+
+```
+上传文件 → 元数据落库 → 派发任务 → 解析文件 → 切块 → 向量化 → 写入 Chroma → 更新状态
+```
+
+### 聊天问答流程
+
+```
+发送问题 → 检索知识库 → 构造 Prompt → 流式生成回答 → 实时展示
+```
+
+---
+
+## 📝 环境变量说明
+
+### backend-server (.env)
+
+```env
+DATABASE_URL="file:./dev.db"
+PORT=3001
+AI_SERVICE_BASE_URL=http://127.0.0.1:8000
+```
+
+### AI-server (.env)
+
+```env
+# 知识库入库 (必填)
+ZHIPUAI_API_KEY=your_api_key
+
+# 聊天功能 (必填)
+OPENAI_API_KEY=your_api_key
+OPENAI_CHAT_MODEL=gpt-3.5-turbo
+
+# 可选配置
+CHROMA_PERSIST_DIRECTORY=./chroma_db
+CHROMA_COLLECTION_NAME=knowledge_chunks
+INGEST_CHUNK_SIZE=800
+INGEST_CHUNK_OVERLAP=120
+```
+
+### client (.env)
+
+```env
+VITE_API_BASE_URL=http://localhost:3001/v1
+VITE_UPLOAD_CHUNK_SIZE_BYTES=4194304
+```
+
+---
+
+## 🔍 健康检查
+
+启动后可以访问以下地址确认服务状态：
+
+- Backend：`http://127.0.0.1:3001/health`
+- AI Server：`http://127.0.0.1:8000/health`
+
+---
+
+## 🐛 常见问题
+
+**Q: 知识库上传失败？**
+A: 检查 backend-server 和 AI-server 之间的共享密钥配置。
+
+**Q: 聊天无回答？**
+A: 检查 AI-server 的模型配置，以及知识库是否已完成向量化。
+
+**Q: 服务启动失败？**
+A: 确保所有依赖已正确安装，并检查端口占用情况。
+
+---
+
+## 📄 License
 
 本项目采用 [MIT License](LICENSE)。
 
-## 子项目文档
+---
 
-- [client/README.md](client/README.md)
-- [backend-server/README.md](backend-server/README.md)
-- [AI-server/README.md](AI-server/README.md)
+## 🙏 致谢
 
-## 开发建议
+本项目参考了以下优秀的开源项目：
 
-- 先确保 backend-server 与 AI-server 都能通过健康检查
-- 知识库上传链路异常时，优先检查两侧共享密钥与回调地址
-- 聊天无回答时，优先检查 AI-server 的模型配置与知识库是否已完成向量化
+- [LangChain](https://github.com/langchain-ai/langchain)
+- [Chroma](https://github.com/chroma-core/chroma)
+- [Prisma](https://github.com/prisma/prisma)
 
-## 子项目文档
+---
 
-- [client/README.md](client/README.md)
-- [backend-server/README.md](backend-server/README.md)
-- [AI-server/README.md](AI-server/README.md)
+## 📬 联系方式
+
+如果您有任何问题或建议，欢迎提交 Issue 或 Pull Request。
+
+---
+
+<p align="center">
+  <strong>如果这个项目对您有帮助，请点个 Star ⭐ 支持一下！</strong>
+</p>
